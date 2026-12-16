@@ -1,18 +1,38 @@
 {% extends "layouts/index.html" %}
-{% load static %}
 
-{% block title %}Docker + Django{% endblock %}
+{% block title %}El Buen Mandado{% endblock %}
 
 {% block body %}
-  <div class="flex justify-center pt-24 pb-12 px-2 sm:px-0">
-    <img src="{% static 'images/django.png' %}"
-         width="480" height="167" alt="Django logo" />
-  </div>
+  <div style="padding: 40px;">
 
-  <p class="text-center text-lg mt-6">
-   🐳 Learn the Docker fundamentals at:
-    <strong>
-      <a class="border-b border-gray-900 mb-1" href="https://diveintodocker.com?ref=docker-django-example">https://diveintodocker.com</a>
-    </strong>
-  </p>
+    <h1 style="font-size: 32px; color: #166534; font-weight: bold;">
+      El Buen Mandado
+    </h1>
+
+    <p>Fundamentos de Linux e Introducción a Django</p>
+
+    <!-- Información del producto -->
+    <div style="margin-top: 30px; padding: 20px; border: 1px solid #CCCCCC; border-radius: 8px;">
+      <h2 style="font-size: 24px; color: #166534;">
+        Producto
+      </h2>
+
+      <p><strong>Nombre:</strong> {{ producto.nombre }}</p>
+      <p><strong>Categoría:</strong> {{ producto.categoria }}</p>
+      <p><strong>Precio:</strong> ${{ producto.precio|floatformat:2 }}</p>
+      <p><strong>Stock:</strong> {{ producto.stock }} unidades</p>
+    </div>
+
+    <!-- Información del cliente -->
+    <div style="margin-top: 20px; padding: 20px; border: 1px solid #CCCCCC; border-radius: 8px;">
+      <h2 style="font-size: 24px; color: #166534;">
+        Cliente
+      </h2>
+
+      <p><strong>Nombre:</strong> {{ cliente.nombre }}</p>
+      <p><strong>Correo:</strong> {{ cliente.correo }}</p>
+      <p><strong>Teléfono:</strong> {{ cliente.telefono }}</p>
+    </div>
+
+  </div>
 {% endblock %}
